@@ -1,0 +1,4658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devansh's Repositories - Research Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #3b82f6;
+            --accent-color: #8b5cf6;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e3a8a;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #64748b;
+            --text-dark: #1e293b;
+            --text-light: #475569;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --header-height: 80px;
+        }
+
+        .dark-mode {
+            --primary-color: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary-color: #60a5fa;
+            --accent-color: #a78bfa;
+            --light-blue: #1e293b;
+            --dark-blue: #0f172a;
+            --white: #0f172a;
+            --light-gray: #1e293b;
+            --medium-gray: #2d3748;
+            --dark-gray: #94a3b8;
+            --text-dark: #f1f5f9;
+            --text-light: #cbd5e1;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Live Background for whole website */
+        .live-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(135deg, #71bdff 0%, #cccccd 100%);
+            animation: gradientBG 15s ease infinite;
+        }
+
+        .live-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .dark-mode .live-background {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .dark-mode .live-background::before {
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: floatParticle 20s linear infinite;
+        }
+
+        .dark-mode .particle {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        @keyframes gradientBG {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-20px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(20px) rotate(240deg);
+            }
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: var(--transition);
+        }
+
+        .dark-mode .loading-overlay {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--medium-gray);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animated background for hero section */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--primary-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--primary-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: -20px -20px;
+            opacity: 0.1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        .dark-mode .hero-grid {
+            background-image: 
+                linear-gradient(var(--secondary-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--secondary-color) 1px, transparent 1px);
+            opacity: 0.05;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 3rem;
+        }
+
+        .dark-mode header {
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .dark-mode .logo {
+            color: var(--secondary-color);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .dark-mode .nav-links a {
+            color: var(--text-light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Admin button moved to bottom right */
+        .admin-access-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: var(--shadow-xl);
+            animation: pulse 2s infinite;
+        }
+
+        .admin-access-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .admin-access-btn i {
+            transition: var(--transition);
+        }
+
+        .admin-access-btn:hover i {
+            transform: rotate(360deg);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(37, 99, 235, 0);
+            }
+        }
+
+        .theme-toggle {
+            background: var(--light-gray);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .theme-toggle {
+            background: var(--medium-gray);
+            color: var(--text-light);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .dark-mode .mobile-menu-btn {
+            color: var(--text-light);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: var(--header-height);
+            padding: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 6rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 3rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .dark-mode .hero h1 {
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--secondary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .dark-mode .hero .title {
+            color: var(--secondary-color);
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .dark-mode .hero .description {
+            color: var(--dark-gray);
+        }
+
+        /* Stats Section */
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .stat-number {
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Buttons */
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Profile Image Container - ENLARGED */
+        .profile-image-container {
+            position: relative;
+            animation: fadeInRight 1s ease-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-frame {
+            width: 500px; /* Increased from 420px */
+            height: 500px; /* Increased from 420px */
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 460px; /* Increased from 380px */
+            height: 460px; /* Increased from 380px */
+            border-radius: 50%;
+            object-fit: cover;
+            position: relative;
+            z-index: 3;
+            border: 8px solid var(--white);
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-ring {
+            position: absolute;
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .profile-ring-1 {
+            width: 500px; /* Increased from 420px */
+            height: 500px; /* Increased from 420px */
+            border: 2px dashed var(--primary-color);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .profile-ring-2 {
+            width: 530px; /* Increased from 450px */
+            height: 530px; /* Increased from 450px */
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            z-index: 0;
+            animation-delay: -10s;
+        }
+
+        .profile-ring-3 {
+            width: 560px; /* Increased from 480px */
+            height: 560px; /* Increased from 480px */
+            border: 1px dotted rgba(37, 99, 235, 0.1);
+            z-index: 0;
+            animation-delay: -5s;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            display: none;
+            z-index: 999;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .dark-mode .mobile-menu {
+            background: var(--light-gray);
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 0.75rem 0;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--medium-gray);
+            transition: var(--transition);
+        }
+
+        .dark-mode .mobile-nav-links a {
+            color: var(--text-light);
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Research Repository Section */
+        .research-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            border-radius: 50px;
+            border: 2px solid var(--medium-gray);
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .search-input {
+            background: var(--light-gray);
+            border-color: var(--medium-gray);
+            color: var(--text-light);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .research-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--medium-gray);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .dark-mode .research-card {
+            background: var(--light-gray);
+            border-color: var(--medium-gray);
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .research-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .research-card:hover .research-image {
+            transform: scale(1.05);
+        }
+
+        .research-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .research-category {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .research-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .dark-mode .research-title {
+            color: var(--text-light);
+        }
+
+        .research-description {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .research-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .research-tag {
+            padding: 0.4rem 0.9rem;
+            background: var(--light-gray);
+            color: var(--text-light);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .research-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .research-date {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .research-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-gray);
+            background: var(--light-gray);
+            font-size: 1rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .action-btn.like-btn.liked {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .action-btn.comment-btn.active {
+            color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .action-btn.pdf-btn {
+            color: #ef4444;
+        }
+
+        .action-btn.pdf-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .like-count {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            margin-left: 0.25rem;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .comments-section.active {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .comments-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .comments-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .comment-item {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .comment-date {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+        }
+
+        .comment-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-input-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .comment-author-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--medium-gray);
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .comment-text-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--medium-gray);
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .comment-author-input:focus,
+        .comment-text-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .comment-submit {
+            align-self: flex-end;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .comment-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--medium-gray);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .dark-mode .project-card {
+            background: var(--light-gray);
+            border-color: var(--medium-gray);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .dark-mode .project-title {
+            color: var(--text-light);
+        }
+
+        .project-description {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 0.9rem;
+            background: var(--light-blue);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .project-date {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            padding: 0.5rem 1.25rem;
+            background: var(--light-gray);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section - ENHANCED with better contrast */
+        .contact-section {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 5rem 4rem;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+            border: 1px solid var(--medium-gray);
+            backdrop-filter: blur(10px);
+        }
+
+        .dark-mode .contact-section {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: var(--medium-gray);
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), transparent);
+            border-radius: 50%;
+            transform: translate(200px, -200px);
+            filter: blur(60px);
+        }
+
+        .contact-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, transparent, rgba(139, 92, 246, 0.15));
+            border-radius: 50%;
+            transform: translate(-150px, 150px);
+            filter: blur(60px);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            padding-right: 2rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        .dark-mode .contact-info h3 {
+            color: #f1f5f9;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+            backdrop-filter: blur(5px);
+        }
+
+        .dark-mode .contact-item {
+            background: rgba(51, 65, 85, 0.5);
+            border-left-color: var(--secondary-color);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-lg);
+            background: var(--light-blue);
+        }
+
+        .dark-mode .contact-item:hover {
+            background: rgba(253, 253, 253, 0.1);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-text h4 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .contact-text h4 {
+            color: #f1f5f9;
+        }
+
+        .contact-text p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .dark-mode .contact-text p {
+            color: #cbd5e1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+            border: 2px solid var(--medium-gray);
+        }
+
+        .dark-mode .social-link {
+            background: rgba(51, 65, 85, 0.5);
+            color: #cbd5e1;
+            border-color: var(--medium-gray);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .contact-form-container {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+        }
+
+        .dark-mode .contact-form-container {
+            background: rgba(51, 65, 85, 0.5);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .dark-mode .form-label {
+            color: #f1f5f9;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--medium-gray);
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dark-mode .form-input, .dark-mode .form-textarea {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: var(--medium-gray);
+            color: #f1f5f9;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .dark-mode .form-input:focus, .dark-mode .form-textarea:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        }
+
+        .form-textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            color: var(--white);
+            padding: 4rem 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        .dark-mode footer {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 400px;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .footer-contact p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-contact i {
+            color: var(--secondary-color);
+            width: 20px;
+        }
+
+        .footer-middle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(253, 250, 250, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            border-color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .heart {
+            color: #ef4444;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Admin Panel */
+        .admin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+            display: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .admin-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .admin-panel {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode .admin-panel {
+            background: var(--light-gray);
+        }
+
+        .admin-header {
+            padding: 1.5rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-header h3 i {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+
+        .close-admin {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-admin:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .admin-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            background: var(--light-gray);
+            padding: 2rem 0;
+            border-right: 1px solid var(--medium-gray);
+            overflow-y: auto;
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .admin-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 10px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .dark-mode .admin-tab {
+            color: var(--dark-gray);
+        }
+
+        .admin-tab:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+
+        .admin-tab.active {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(139, 92, 246, 0.15));
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .tab-badge {
+            position: absolute;
+            right: 1rem;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .admin-section h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+
+        .admin-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .dark-mode .admin-form {
+            background: var(--white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: #ef4444;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border-radius: 8px;
+            border: 2px solid var(--medium-gray);
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .admin-btn {
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .admin-btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+        }
+
+        .admin-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-btn-secondary {
+            background: var(--light-gray);
+            color: var(--text-dark);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .admin-btn-secondary:hover {
+            background: var(--medium-gray);
+        }
+
+        .admin-btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .admin-btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Data Tables */
+        .data-table {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 1.25rem 1.5rem;
+            background: var(--light-gray);
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--medium-gray);
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--medium-gray);
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .table-row:hover {
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .table-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light-gray);
+            color: var(--text-dark);
+        }
+
+        .table-action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .table-action-btn.edit {
+            color: var(--primary-color);
+        }
+
+        .table-action-btn.delete {
+            color: #ef4444;
+        }
+
+        .table-action-btn.view {
+            color: var(--accent-color);
+        }
+
+        /* Messages List */
+        .messages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .message-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .message-email {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .message-date {
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+            background: var(--light-gray);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .message-content {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Password Modal */
+        .password-modal {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .password-modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        .dark-mode .password-modal {
+            background: var(--light-gray);
+        }
+
+        .password-modal h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .password-modal p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--medium-gray);
+            background: var(--white);
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .password-input {
+            background: var(--white);
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .password-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .password-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero-content {
+                gap: 4rem;
+            }
+            
+            .profile-frame {
+                width: 450px;
+                height: 450px;
+            }
+            
+            .profile-image {
+                width: 410px;
+                height: 410px;
+            }
+            
+            .profile-ring-1 {
+                width: 450px;
+                height: 450px;
+            }
+            
+            .profile-ring-2 {
+                width: 480px;
+                height: 480px;
+            }
+            
+            .profile-ring-3 {
+                width: 510px;
+                height: 510px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                text-align: center;
+            }
+            
+            .hero-text {
+                order: 2;
+            }
+            
+            .profile-image-container {
+                order: 1;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .contact-info {
+                padding-right: 0;
+            }
+            
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .admin-panel {
+                max-width: 95%;
+            }
+            
+            .research-grid,
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1.5rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+            
+            .stat-item {
+                align-items: center;
+            }
+            
+            .profile-frame {
+                width: 380px;
+                height: 380px;
+                margin: 0 auto;
+            }
+            
+            .profile-image {
+                width: 340px;
+                height: 340px;
+            }
+            
+            .profile-ring-1 {
+                width: 380px;
+                height: 380px;
+            }
+            
+            .profile-ring-2 {
+                width: 410px;
+                height: 410px;
+            }
+            
+            .profile-ring-3 {
+                width: 440px;
+                height: 440px;
+            }
+            
+            .contact-section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .admin-sidebar {
+                width: 200px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header, .table-row {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+            
+            .footer-middle {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .research-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .title {
+                font-size: 1.25rem;
+            }
+            
+            .hero .description {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.875rem 2rem;
+                font-size: 0.95rem;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+            }
+            
+            .profile-frame {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .profile-image {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .profile-ring-1 {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .profile-ring-2 {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .profile-ring-3 {
+                width: 380px;
+                height: 380px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .admin-content {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            
+            .admin-tabs {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0 1rem;
+            }
+            
+            .admin-tab {
+                white-space: nowrap;
+            }
+            
+            .comment-input-group {
+                flex-direction: column;
+            }
+            
+            .admin-access-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+            border-left: 4px solid #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+            border-left: 4px solid #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--medium-gray);
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .empty-state p {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading Portfolio...</p>
+    </div>
+
+    <!-- Live Background for whole website -->
+    <div class="live-background">
+        <div class="particles" id="particlesContainer"></div>
+    </div>
+
+    <!-- Animated Background for Hero Section -->
+    <div class="hero-bg">
+        <div class="hero-grid"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Devansh's Repositories</a>
+        
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#research">Research Repository</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Access Button - Moved to bottom right -->
+    <button class="admin-access-btn" id="adminBtn" title="Admin Access">
+        <i class="fas fa-lock"></i>
+    </button>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#research">Research Repository</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Devansh Pandey</h1>
+                    <div class="title">Research Enthusiast | Fullstack Developer</div>
+                    <p class="description">
+                        A passionate Computer Science student with a strong research mindset, dedicated to exploring diverse areas of technologies |
+                        Passionate about creating impactful solutions through cutting-edge research and development.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalResearch">0</div>
+                            <div class="stat-label">Research Papers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalProjects">0</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalLikes">0</div>
+                            <div class="stat-label">Total Likes</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-btns">
+                        <a href="#research" class="btn btn-primary">
+                            <i class="fas fa-book-open"></i> Explore Research
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i> Contact Me
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="profile-image-container">
+                    <div class="profile-frame">
+                        <img src="https://i.postimg.cc/rw7VQrW7/my-pic.jpg" alt="Devansh Pandey" class="profile-image" id="profileImage" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                        <div class="profile-ring profile-ring-1"></div>
+                        <div class="profile-ring profile-ring-2"></div>
+                        <div class="profile-ring profile-ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Repository Section -->
+        <section id="research">
+            <div class="section-header">
+                <h2>Research Repository</h2>
+                <p>Explore my published research papers, technical studies, and impact analysis across various domains</p>
+            </div>
+
+            <div class="research-filters">
+                <button class="filter-btn active" data-filter="all">All Research</button>
+                <button class="filter-btn" data-filter="technical">Technical</button>
+                <button class="filter-btn" data-filter="non-technical">Non-Technical</button>
+                <button class="filter-btn" data-filter="social">Social & Impact</button>
+            </div>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="researchSearch" placeholder="Search research papers by title, tags, or description...">
+            </div>
+
+            <div class="research-grid" id="researchGrid">
+                <!-- Research cards will be dynamically loaded here -->
+            </div>
+
+            <div class="empty-state" id="researchEmpty" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No Research Found</h3>
+                <p>Try adjusting your search or filter to find what you're looking for.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="section-header">
+                <h2>Projects</h2>
+                <p>Implementation of innovative ideas through practical applications and development projects</p>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project cards will be dynamically loaded here -->
+            </div>
+
+            <div class="empty-state" id="projectsEmpty" style="display: none;">
+                <i class="fas fa-code"></i>
+                <h3>No Projects Yet</h3>
+                <p>Projects will be displayed here once added.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section - Enhanced -->
+        <section id="contact">
+            <div class="section-header">
+                <h2>Let's Connect</h2>
+                <p>Feel free to reach out for collaborations, research discussions, or any inquiries</p>
+            </div>
+
+            <div class="contact-section">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Email Address</h4>
+                                    <p>pdevansh350@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Location</h4>
+                                    <p>Greater Noida, India</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Phone</h4>
+                                    <p>Available upon request</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/devansh-pandey-79ba95302?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/DevanshP16" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.instagram.com/devansh_pandey16?igsh=YmFwY3RwbDE5Y2ln" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contactForm">
+                            <div id="contactMessage" class="hidden"></div>
+                            <div class="form-group">
+                                <label for="name" class="form-label required">Full Name</label>
+                                <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label required">Email Address</label>
+                                <input type="email" id="email" class="form-input" placeholder="Enter your email address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject" class="form-label required">Subject</label>
+                                <input type="text" id="subject" class="form-input" placeholder="What is this regarding?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message" class="form-label required">Your Message</label>
+                                <textarea id="message" class="form-textarea" placeholder="Type your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn" id="submitContact">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">Devansh's Repositories</div>
+                    <p class="footer-description">
+                        A comprehensive portfolio showcasing research, projects, and professional achievements in technology and innovation. 
+                        Dedicated to advancing knowledge and creating meaningful impact through technology.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#research"><i class="fas fa-chevron-right"></i> Research Repository</a></li>
+                        <li><a href="#projects"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> pdevansh350@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Greater Noida, India</p>
+                    <p><i class="fas fa-phone"></i> Available upon request</p>
+                </div>
+            </div>
+            <!-- social media links  -->
+            <div class="footer-middle">
+                <div class="footer-social">
+                    <a href="#">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Devansh Pandey. All rights reserved.</p>
+                <p>Designed with <span class="heart">♥</span> for the research community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Password Modal -->
+    <div class="admin-overlay" id="passwordOverlay">
+        <div class="password-modal">
+            <h3><i class="fas fa-lock"></i> Admin Access</h3>
+            <p>Enter password to access the admin panel</p>
+            <input type="password" class="password-input" id="adminPassword" placeholder="Enter password">
+            <button class="password-submit" id="passwordSubmit">
+                <i class="fas fa-sign-in-alt"></i> Access Admin Panel
+            </button>
+            <div id="passwordError" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h3><i class="fas fa-cogs"></i> Admin Dashboard</h3>
+                <button class="close-admin" id="closeAdmin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="admin-content">
+                <div class="admin-sidebar">
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" data-tab="dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </button>
+                        <button class="admin-tab" data-tab="research">
+                            <i class="fas fa-book"></i> Research
+                            <span class="tab-badge" id="researchBadge">0</span>
+                        </button>
+                        <button class="admin-tab" data-tab="projects">
+                            <i class="fas fa-code"></i> Projects
+                            <span class="tab-badge" id="projectsBadge">0</span>
+                        </button>
+                        <button class="admin-tab" data-tab="messages">
+                            <i class="fas fa-envelope"></i> Messages
+                            <span class="tab-badge" id="messagesBadge">0</span>
+                        </button>
+                        <button class="admin-tab" data-tab="comments">
+                            <i class="fas fa-comments"></i> Comments
+                            <span class="tab-badge" id="commentsBadge">0</span>
+                        </button>
+                        <button class="admin-tab" data-tab="logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="admin-main">
+                    <!-- Dashboard Section -->
+                    <div class="admin-section active" id="dashboardSection">
+                        <h4>Dashboard Overview</h4>
+                        <div id="adminMessage" class="hidden"></div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-color);">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="adminResearchCount">0</div>
+                                    <div class="stat-label">Research Papers</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: var(--accent-color);">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="adminProjectCount">0</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: rgba(34, 197, 94, 0.1); color: #16a34a;">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="adminMessageCount">0</div>
+                                    <div class="stat-label">Messages</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="adminCommentCount">0</div>
+                                    <div class="stat-label">Comments</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <button class="admin-btn admin-btn-primary" id="addResearchQuick">
+                                <i class="fas fa-plus"></i> Add Research
+                            </button>
+                            <button class="admin-btn admin-btn-primary" id="addProjectQuick">
+                                <i class="fas fa-plus"></i> Add Project
+                            </button>
+                            <button class="admin-btn admin-btn-secondary" id="viewMessagesQuick">
+                                <i class="fas fa-envelope"></i> View Messages
+                            </button>
+                            <button class="admin-btn admin-btn-secondary" id="refreshData">
+                                <i class="fas fa-sync-alt"></i> Refresh Data
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Research Management Section -->
+                    <div class="admin-section" id="researchSection">
+                        <h4>Manage Research Papers</h4>
+                        <div id="researchFormMessage" class="hidden"></div>
+                        
+                        <div class="admin-form">
+                            <form id="addResearchForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="researchTitle" class="form-label required">Research Title</label>
+                                        <input type="text" id="researchTitle" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="researchCategory" class="form-label required">Category</label>
+                                        <select id="researchCategory" class="form-select" required>
+                                            <option value="">Select Category</option>
+                                            <option value="technical">Technical</option>
+                                            <option value="non-technical">Non-Technical</option>
+                                            <option value="social">Social & Impact</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="researchDescription" class="form-label required">Description</label>
+                                    <textarea id="researchDescription" class="form-textarea" rows="3" required></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="researchTags" class="form-label">Tags (comma separated)</label>
+                                        <input type="text" id="researchTags" class="form-input" placeholder="AI, Machine Learning, Research">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="researchDate" class="form-label required">Publication Date</label>
+                                        <input type="date" id="researchDate" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="researchImage" class="form-label">Image URL</label>
+                                        <input type="text" id="researchImage" class="form-input" placeholder="https://example.com/image.jpg">
+                                        <small style="color: var(--text-light); font-size: 0.85rem;">Leave empty for default image</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="researchLink" class="form-label">External Link</label>
+                                        <input type="text" id="researchLink" class="form-input" placeholder="https://example.com/research">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group full-width">
+                                        <label for="researchPdf" class="form-label">PDF URL</label>
+                                        <input type="text" id="researchPdf" class="form-input" placeholder="https://example.com/research.pdf">
+                                        <small style="color: var(--text-light); font-size: 0.85rem;">Provide a direct link to download the PDF</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="admin-btn admin-btn-primary">
+                                        <i class="fas fa-save"></i> Save Research
+                                    </button>
+                                    <button type="button" class="admin-btn admin-btn-secondary" id="clearResearchForm">
+                                        <i class="fas fa-times"></i> Clear Form
+                                    </button>
+                                    <input type="hidden" id="researchId" value="">
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <h4>Existing Research Papers</h4>
+                        <div class="data-table">
+                            <div class="table-header">
+                                <div>Title</div>
+                                <div>Category</div>
+                                <div>Date</div>
+                                <div>Actions</div>
+                            </div>
+                            <div id="researchItemsContainer">
+                                <!-- Research items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Projects Management Section -->
+                    <div class="admin-section" id="projectsSection">
+                        <h4>Manage Projects</h4>
+                        <div id="projectFormMessage" class="hidden"></div>
+                        
+                        <div class="admin-form">
+                            <form id="addProjectForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="projectTitle" class="form-label required">Project Title</label>
+                                        <input type="text" id="projectTitle" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="projectTech" class="form-label">Tech Stack (comma separated)</label>
+                                        <input type="text" id="projectTech" class="form-input" placeholder="React, Node.js, MongoDB">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label for="projectDescription" class="form-label required">Description</label>
+                                    <textarea id="projectDescription" class="form-textarea" rows="3" required></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="projectImage" class="form-label">Image URL</label>
+                                        <input type="text" id="projectImage" class="form-input" placeholder="https://example.com/project.jpg">
+                                        <small style="color: var(--text-light); font-size: 0.85rem;">Leave empty for default image</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="projectDate" class="form-label required">Completion Date</label>
+                                        <input type="date" id="projectDate" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="projectGithub" class="form-label">GitHub Link</label>
+                                        <input type="text" id="projectGithub" class="form-input" placeholder="https://github.com/username/project">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="projectDemo" class="form-label">Live Demo Link</label>
+                                        <input type="text" id="projectDemo" class="form-input" placeholder="https://demo.example.com">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="admin-btn admin-btn-primary">
+                                        <i class="fas fa-save"></i> Save Project
+                                    </button>
+                                    <button type="button" class="admin-btn admin-btn-secondary" id="clearProjectForm">
+                                        <i class="fas fa-times"></i> Clear Form
+                                    </button>
+                                    <input type="hidden" id="projectId" value="">
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <h4>Existing Projects</h4>
+                        <div class="data-table">
+                            <div class="table-header">
+                                <div>Title</div>
+                                <div>Tech Stack</div>
+                                <div>Date</div>
+                                <div>Actions</div>
+                            </div>
+                            <div id="projectItemsContainer">
+                                <!-- Project items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Management Section -->
+                    <div class="admin-section" id="messagesSection">
+                        <h4>User Messages</h4>
+                        <div id="messagesContainer">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Comments Management Section -->
+                    <div class="admin-section" id="commentsSection">
+                        <h4>Manage Comments</h4>
+                        <div id="commentsContainer">
+                            <!-- Comments will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Logout Section -->
+                    <div class="admin-section" id="logoutSection">
+                        <h4>Logout</h4>
+                        <div class="admin-form">
+                            <h5>Are you sure you want to logout?</h5>
+                            <p>You will need to enter the password again to access the admin panel.</p>
+                            <div class="form-actions">
+                                <button class="admin-btn admin-btn-danger" id="confirmLogout">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </button>
+                                <button class="admin-btn admin-btn-secondary" id="cancelLogout">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // PORTFOLIO APPLICATION - COMPLETE VERSION
+        // ============================================
+        
+        // Application State
+        const AppState = {
+            research: [],
+            projects: [],
+            messages: [],
+            comments: [],
+            likes: {},
+            currentUser: null,
+            isDarkMode: false,
+            isAdmin: false,
+            editResearchId: null,
+            editProjectId: null,
+            currentAdminTab: 'dashboard'
+        };
+
+        // DOM Elements
+        const DOM = {
+            // Loading
+            loadingOverlay: document.getElementById('loadingOverlay'),
+            
+            // Theme
+            themeToggle: document.getElementById('themeToggle'),
+            
+            // Navigation
+            mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+            mobileMenu: document.getElementById('mobileMenu'),
+            adminBtn: document.getElementById('adminBtn'),
+            
+            // Hero Stats
+            totalResearch: document.getElementById('totalResearch'),
+            totalProjects: document.getElementById('totalProjects'),
+            totalLikes: document.getElementById('totalLikes'),
+            
+            // Research Section
+            researchGrid: document.getElementById('researchGrid'),
+            researchEmpty: document.getElementById('researchEmpty'),
+            researchSearch: document.getElementById('researchSearch'),
+            filterButtons: document.querySelectorAll('.filter-btn'),
+            
+            // Projects Section
+            projectsGrid: document.getElementById('projectsGrid'),
+            projectsEmpty: document.getElementById('projectsEmpty'),
+            
+            // Contact Form
+            contactForm: document.getElementById('contactForm'),
+            contactMessage: document.getElementById('contactMessage'),
+            submitContact: document.getElementById('submitContact'),
+            
+            // Admin Panel
+            passwordOverlay: document.getElementById('passwordOverlay'),
+            adminOverlay: document.getElementById('adminOverlay'),
+            adminPassword: document.getElementById('adminPassword'),
+            passwordSubmit: document.getElementById('passwordSubmit'),
+            passwordError: document.getElementById('passwordError'),
+            closeAdmin: document.getElementById('closeAdmin'),
+            adminTabs: document.querySelectorAll('.admin-tab'),
+            adminSections: document.querySelectorAll('.admin-section'),
+            
+            // Admin Dashboard
+            adminMessage: document.getElementById('adminMessage'),
+            adminResearchCount: document.getElementById('adminResearchCount'),
+            adminProjectCount: document.getElementById('adminProjectCount'),
+            adminMessageCount: document.getElementById('adminMessageCount'),
+            adminCommentCount: document.getElementById('adminCommentCount'),
+            researchBadge: document.getElementById('researchBadge'),
+            projectsBadge: document.getElementById('projectsBadge'),
+            messagesBadge: document.getElementById('messagesBadge'),
+            commentsBadge: document.getElementById('commentsBadge'),
+            
+            // Quick Actions
+            addResearchQuick: document.getElementById('addResearchQuick'),
+            addProjectQuick: document.getElementById('addProjectQuick'),
+            viewMessagesQuick: document.getElementById('viewMessagesQuick'),
+            refreshData: document.getElementById('refreshData'),
+            
+            // Research Form
+            addResearchForm: document.getElementById('addResearchForm'),
+            researchFormMessage: document.getElementById('researchFormMessage'),
+            researchId: document.getElementById('researchId'),
+            clearResearchForm: document.getElementById('clearResearchForm'),
+            researchItemsContainer: document.getElementById('researchItemsContainer'),
+            
+            // Project Form
+            addProjectForm: document.getElementById('addProjectForm'),
+            projectFormMessage: document.getElementById('projectFormMessage'),
+            projectId: document.getElementById('projectId'),
+            clearProjectForm: document.getElementById('clearProjectForm'),
+            projectItemsContainer: document.getElementById('projectItemsContainer'),
+            
+            // Messages
+            messagesContainer: document.getElementById('messagesContainer'),
+            
+            // Comments
+            commentsContainer: document.getElementById('commentsContainer'),
+            
+            // Logout
+            confirmLogout: document.getElementById('confirmLogout'),
+            cancelLogout: document.getElementById('cancelLogout')
+        };
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function showMessage(element, message, type = 'success') {
+            element.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            element.className = `${type === 'success' ? 'success' : 'error'}-message`;
+            element.classList.remove('hidden');
+            
+            setTimeout(() => {
+                element.classList.add('hidden');
+            }, 5000);
+        }
+
+        function showLoading(show = true) {
+            if (show) {
+                DOM.loadingOverlay.classList.remove('hidden');
+            } else {
+                setTimeout(() => {
+                    DOM.loadingOverlay.classList.add('hidden');
+                }, 500);
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatDateTime(dateTimeString) {
+            const date = new Date(dateTimeString);
+            return date.toLocaleString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function getCategoryLabel(category) {
+            const labels = {
+                'technical': 'Technical',
+                'non-technical': 'Non-Technical',
+                'social': 'Social & Impact'
+            };
+            return labels[category] || 'Research';
+        }
+
+        // ============================================
+        // LIVE BACKGROUND PARTICLES
+        // ============================================
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particlesContainer');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 15;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random blur
+                const blur = Math.random() * 5 + 2;
+                particle.style.filter = `blur(${blur}px)`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // ============================================
+        // DATA MANAGEMENT
+        // ============================================
+
+        function loadData() {
+            showLoading(true);
+            
+            // Load from localStorage
+            try {
+                AppState.research = JSON.parse(localStorage.getItem('portfolio-research')) || [];
+                AppState.projects = JSON.parse(localStorage.getItem('portfolio-projects')) || [];
+                AppState.messages = JSON.parse(localStorage.getItem('portfolio-messages')) || [];
+                AppState.comments = JSON.parse(localStorage.getItem('portfolio-comments')) || [];
+                AppState.likes = JSON.parse(localStorage.getItem('portfolio-likes')) || {};
+                
+                // Add sample data if empty
+                if (AppState.research.length === 0) {
+                    AppState.research = [
+                        {
+                            id: 1,
+                            title: "Advanced Neural Network Architectures for Image Recognition",
+                            category: "technical",
+                            description: "Exploring novel neural network architectures that significantly improve image recognition accuracy while reducing computational requirements.",
+                            tags: ["AI", "Machine Learning", "Neural Networks", "Computer Vision"],
+                            image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                            link: "https://arxiv.org/abs/example",
+                            pdf: "https://arxiv.org/pdf/example.pdf",
+                            date: "2024-03-15",
+                            likes: 24,
+                            comments: []
+                        },
+                        {
+                            id: 2,
+                            title: "Ethical Implications of AI in Healthcare Decision Making",
+                            category: "social",
+                            description: "A comprehensive analysis of ethical considerations when implementing AI systems in critical healthcare decisions and patient care.",
+                            tags: ["Ethics", "Healthcare", "AI Ethics", "Medical AI"],
+                            image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                            link: "https://jamanetwork.com/journals/jama",
+                            pdf: "https://jamanetwork.com/journals/jama/article.pdf",
+                            date: "2024-02-28",
+                            likes: 18,
+                            comments: []
+                        }
+                    ];
+                }
+
+                if (AppState.projects.length === 0) {
+                    AppState.projects = [
+                        {
+                            id: 1,
+                            title: "AI-Powered Research Assistant",
+                            description: "An intelligent system that helps researchers find relevant papers, summarize content, and identify research gaps using natural language processing.",
+                            tech: ["Python", "TensorFlow", "React", "FastAPI"],
+                            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                            github: "https://github.com/devansh/research-assistant",
+                            demo: "https://research-assistant.demo.com",
+                            date: "2024-03-10",
+                            likes: 45,
+                            comments: []
+                        },
+                        {
+                            id: 2,
+                            title: "Sustainable Energy Monitoring Dashboard",
+                            description: "Real-time dashboard for monitoring energy consumption and suggesting optimizations for reducing carbon footprint in industrial settings.",
+                            tech: ["Node.js", "D3.js", "MongoDB", "IoT"],
+                            image: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                            github: "https://github.com/devansh/energy-dashboard",
+                            demo: "https://energy-dashboard.demo.com",
+                            date: "2024-02-15",
+                            likes: 28,
+                            comments: []
+                        }
+                    ];
+                }
+                
+                saveData();
+                updateStats();
+                renderResearch();
+                renderProjects();
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showMessage(DOM.adminMessage, 'Error loading data. Please refresh the page.', 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('portfolio-research', JSON.stringify(AppState.research));
+                localStorage.setItem('portfolio-projects', JSON.stringify(AppState.projects));
+                localStorage.setItem('portfolio-messages', JSON.stringify(AppState.messages));
+                localStorage.setItem('portfolio-comments', JSON.stringify(AppState.comments));
+                localStorage.setItem('portfolio-likes', JSON.stringify(AppState.likes));
+                localStorage.setItem('portfolio-theme', AppState.isDarkMode ? 'dark' : 'light');
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        }
+
+        function updateStats() {
+            // Update hero stats
+            DOM.totalResearch.textContent = AppState.research.length;
+            DOM.totalProjects.textContent = AppState.projects.length;
+            
+            // Calculate total likes
+            let totalLikes = 0;
+            AppState.research.forEach(item => totalLikes += item.likes);
+            AppState.projects.forEach(item => totalLikes += item.likes);
+            Object.values(AppState.likes).forEach(liked => {
+                if (liked) totalLikes += 1;
+            });
+            DOM.totalLikes.textContent = totalLikes;
+            
+            // Update admin stats
+            DOM.adminResearchCount.textContent = AppState.research.length;
+            DOM.adminProjectCount.textContent = AppState.projects.length;
+            DOM.adminMessageCount.textContent = AppState.messages.length;
+            DOM.adminCommentCount.textContent = AppState.comments.length;
+            
+            // Update badges
+            DOM.researchBadge.textContent = AppState.research.length;
+            DOM.projectsBadge.textContent = AppState.projects.length;
+            DOM.messagesBadge.textContent = AppState.messages.length;
+            DOM.commentsBadge.textContent = AppState.comments.length;
+        }
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+
+        function renderResearch(filter = 'all', searchTerm = '') {
+            DOM.researchGrid.innerHTML = '';
+            
+            let filteredResearch = AppState.research;
+            
+            // Apply filter
+            if (filter !== 'all') {
+                filteredResearch = filteredResearch.filter(item => item.category === filter);
+            }
+            
+            // Apply search
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filteredResearch = filteredResearch.filter(item =>
+                    item.title.toLowerCase().includes(term) ||
+                    item.description.toLowerCase().includes(term) ||
+                    item.tags.some(tag => tag.toLowerCase().includes(term))
+                );
+            }
+            
+            // Show/hide empty state
+            if (filteredResearch.length === 0) {
+                DOM.researchEmpty.style.display = 'block';
+            } else {
+                DOM.researchEmpty.style.display = 'none';
+                
+                // Render research cards
+                filteredResearch.forEach(item => {
+                    const card = createResearchCard(item);
+                    DOM.researchGrid.appendChild(card);
+                });
+            }
+        }
+
+        function createResearchCard(item) {
+            const liked = AppState.likes[`research_${item.id}`] || false;
+            const likeCount = item.likes + (liked ? 1 : 0);
+            const hasPDF = item.pdf && item.pdf.trim() !== '';
+            
+            const card = document.createElement('div');
+            card.className = 'research-card';
+            card.setAttribute('data-id', item.id);
+            
+            card.innerHTML = `
+                <img src="${item.image || 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'}" 
+                     alt="${item.title}" 
+                     class="research-image"
+                     onerror="this.src='https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                <div class="research-content">
+                    <span class="research-category">${getCategoryLabel(item.category)}</span>
+                    <h3 class="research-title">${item.title}</h3>
+                    <p class="research-description">${item.description}</p>
+                    
+                    ${item.tags && item.tags.length > 0 ? `
+                        <div class="research-tags">
+                            ${item.tags.map(tag => `<span class="research-tag">${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    <div class="research-meta">
+                        <div class="research-date">Published: ${formatDate(item.date)}</div>
+                        <div class="research-actions">
+                            <button class="action-btn like-btn ${liked ? 'liked' : ''}" data-id="${item.id}" data-type="research">
+                                <i class="fas fa-heart"></i>
+                                <span class="like-count">${likeCount}</span>
+                            </button>
+                            <button class="action-btn comment-btn" data-id="${item.id}" data-type="research">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                            ${hasPDF ? `
+                                <a href="${item.pdf}" target="_blank" class="action-btn pdf-btn" title="Download PDF">
+                                    <i class="fas fa-file-pdf"></i>
+                                </a>
+                            ` : ''}
+                            ${item.link && item.link.trim() !== '' ? `
+                                <a href="${item.link}" target="_blank" class="action-btn" title="View External Link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+                <div class="comments-section" id="comments-research-${item.id}">
+                    <h4 class="comments-title">Comments (${item.comments.length})</h4>
+                    <div class="comments-list" id="comments-list-research-${item.id}">
+                        ${item.comments.length > 0 ? 
+                            item.comments.map(comment => `
+                                <div class="comment-item">
+                                    <div class="comment-header">
+                                        <span class="comment-author">${comment.author}</span>
+                                        <span class="comment-date">${formatDate(comment.date)}</span>
+                                    </div>
+                                    <p class="comment-text">${comment.text}</p>
+                                </div>
+                            `).join('') : 
+                            '<p style="text-align: center; color: var(--text-light); padding: 2rem;">No comments yet. Be the first to comment!</p>'
+                        }
+                    </div>
+                    <form class="comment-form" data-id="${item.id}" data-type="research">
+                        <div class="comment-input-group">
+                            <input type="text" class="comment-author-input" placeholder="Your name" required>
+                        </div>
+                        <textarea class="comment-text-input" placeholder="Add your comment..." required></textarea>
+                        <button type="submit" class="comment-submit">Post Comment</button>
+                    </form>
+                </div>
+            `;
+            
+            // Add event listeners
+            const likeBtn = card.querySelector('.like-btn');
+            const commentBtn = card.querySelector('.comment-btn');
+            const commentForm = card.querySelector('.comment-form');
+            const commentsSection = card.querySelector('.comments-section');
+            
+            likeBtn.addEventListener('click', () => handleLike(item.id, 'research'));
+            commentBtn.addEventListener('click', () => toggleComments(commentsSection, commentBtn));
+            commentForm.addEventListener('submit', (e) => handleCommentSubmit(e, item.id, 'research'));
+            
+            return card;
+        }
+
+        function renderProjects() {
+            DOM.projectsGrid.innerHTML = '';
+            
+            if (AppState.projects.length === 0) {
+                DOM.projectsEmpty.style.display = 'block';
+            } else {
+                DOM.projectsEmpty.style.display = 'none';
+                
+                AppState.projects.forEach(item => {
+                    const card = createProjectCard(item);
+                    DOM.projectsGrid.appendChild(card);
+                });
+            }
+        }
+
+        function createProjectCard(item) {
+            const liked = AppState.likes[`project_${item.id}`] || false;
+            const likeCount = item.likes + (liked ? 1 : 0);
+            
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.setAttribute('data-id', item.id);
+            
+            card.innerHTML = `
+                <img src="${item.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'}" 
+                     alt="${item.title}" 
+                     class="project-image"
+                     onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                <div class="project-content">
+                    <h3 class="project-title">${item.title}</h3>
+                    <p class="project-description">${item.description}</p>
+                    
+                    ${item.tech && item.tech.length > 0 ? `
+                        <div class="project-tech">
+                            ${item.tech.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    <div class="project-meta">
+                        <div class="project-date">Completed: ${formatDate(item.date)}</div>
+                        <div class="project-links">
+                            <div style="display: flex; gap: 0.75rem; align-items: center;">
+                                <button class="action-btn like-btn ${liked ? 'liked' : ''}" data-id="${item.id}" data-type="project">
+                                    <i class="fas fa-heart"></i>
+                                    <span class="like-count">${likeCount}</span>
+                                </button>
+                                <button class="action-btn comment-btn" data-id="${item.id}" data-type="project">
+                                    <i class="fas fa-comment"></i>
+                                </button>
+                            </div>
+                            <div style="display: flex; gap: 0.75rem;">
+                                ${item.github && item.github.trim() !== '' ? `
+                                    <a href="${item.github}" target="_blank" class="project-link">
+                                        <i class="fab fa-github"></i> Code
+                                    </a>
+                                ` : ''}
+                                ${item.demo && item.demo.trim() !== '' ? `
+                                    <a href="${item.demo}" target="_blank" class="project-link">
+                                        <i class="fas fa-external-link-alt"></i> Demo
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comments-section" id="comments-project-${item.id}">
+                    <h4 class="comments-title">Comments (${item.comments.length})</h4>
+                    <div class="comments-list" id="comments-list-project-${item.id}">
+                        ${item.comments.length > 0 ? 
+                            item.comments.map(comment => `
+                                <div class="comment-item">
+                                    <div class="comment-header">
+                                        <span class="comment-author">${comment.author}</span>
+                                        <span class="comment-date">${formatDate(comment.date)}</span>
+                                    </div>
+                                    <p class="comment-text">${comment.text}</p>
+                                </div>
+                            `).join('') : 
+                            '<p style="text-align: center; color: var(--text-light); padding: 2rem;">No comments yet. Be the first to comment!</p>'
+                        }
+                    </div>
+                    <form class="comment-form" data-id="${item.id}" data-type="project">
+                        <div class="comment-input-group">
+                            <input type="text" class="comment-author-input" placeholder="Your name" required>
+                        </div>
+                        <textarea class="comment-text-input" placeholder="Add your comment..." required></textarea>
+                        <button type="submit" class="comment-submit">Post Comment</button>
+                    </form>
+                </div>
+            `;
+            
+            // Add event listeners
+            const likeBtn = card.querySelector('.like-btn');
+            const commentBtn = card.querySelector('.comment-btn');
+            const commentForm = card.querySelector('.comment-form');
+            const commentsSection = card.querySelector('.comments-section');
+            
+            likeBtn.addEventListener('click', () => handleLike(item.id, 'project'));
+            commentBtn.addEventListener('click', () => toggleComments(commentsSection, commentBtn));
+            commentForm.addEventListener('submit', (e) => handleCommentSubmit(e, item.id, 'project'));
+            
+            return card;
+        }
+
+        function renderAdminResearchList() {
+            DOM.researchItemsContainer.innerHTML = '';
+            
+            if (AppState.research.length === 0) {
+                DOM.researchItemsContainer.innerHTML = `
+                    <div class="table-row" style="text-align: center; padding: 3rem;">
+                        <div style="grid-column: 1 / -1; color: var(--text-light);">
+                            <i class="fas fa-book" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <p>No research papers added yet.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            AppState.research.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                row.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 0.25rem;">${item.title}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">${item.tags ? item.tags.slice(0, 3).join(', ') : ''}</div>
+                    </div>
+                    <div>${getCategoryLabel(item.category)}</div>
+                    <div>${formatDate(item.date)}</div>
+                    <div class="table-actions">
+                        <button class="table-action-btn edit" data-id="${item.id}" data-type="research" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="table-action-btn delete" data-id="${item.id}" data-type="research" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        ${item.pdf && item.pdf.trim() !== '' ? `
+                            <a href="${item.pdf}" target="_blank" class="table-action-btn view" title="View PDF">
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                `;
+                
+                const editBtn = row.querySelector('.edit');
+                const deleteBtn = row.querySelector('.delete');
+                
+                editBtn.addEventListener('click', () => editResearch(item.id));
+                deleteBtn.addEventListener('click', () => deleteResearch(item.id));
+                
+                DOM.researchItemsContainer.appendChild(row);
+            });
+        }
+
+        function renderAdminProjectList() {
+            DOM.projectItemsContainer.innerHTML = '';
+            
+            if (AppState.projects.length === 0) {
+                DOM.projectItemsContainer.innerHTML = `
+                    <div class="table-row" style="text-align: center; padding: 3rem;">
+                        <div style="grid-column: 1 / -1; color: var(--text-light);">
+                            <i class="fas fa-code" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <p>No projects added yet.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            AppState.projects.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                row.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-dark); margin-bottom: 0.25rem;">${item.title}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">${item.tech ? item.tech.slice(0, 2).join(', ') : ''}</div>
+                    </div>
+                    <div>${item.tech ? item.tech.slice(0, 3).join(', ') : ''}</div>
+                    <div>${formatDate(item.date)}</div>
+                    <div class="table-actions">
+                        <button class="table-action-btn edit" data-id="${item.id}" data-type="project" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="table-action-btn delete" data-id="${item.id}" data-type="project" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                const editBtn = row.querySelector('.edit');
+                const deleteBtn = row.querySelector('.delete');
+                
+                editBtn.addEventListener('click', () => editProject(item.id));
+                deleteBtn.addEventListener('click', () => deleteProject(item.id));
+                
+                DOM.projectItemsContainer.appendChild(row);
+            });
+        }
+
+        function renderAdminMessages() {
+            DOM.messagesContainer.innerHTML = '';
+            
+            if (AppState.messages.length === 0) {
+                DOM.messagesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-envelope" style="font-size: 3rem;"></i>
+                        <h3>No Messages Yet</h3>
+                        <p>Messages from the contact form will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            AppState.messages.forEach(message => {
+                const messageCard = document.createElement('div');
+                messageCard.className = 'message-card';
+                messageCard.innerHTML = `
+                    <div class="message-header">
+                        <div>
+                            <div class="message-sender">${message.name}</div>
+                            <div class="message-email">${message.email}</div>
+                            <div style="font-size: 0.9rem; color: var(--primary-color); margin-top: 0.25rem;">${message.subject}</div>
+                        </div>
+                        <div class="message-date">${formatDateTime(message.date)}</div>
+                    </div>
+                    <div class="message-content">${message.message}</div>
+                    <div class="table-actions">
+                        <button class="table-action-btn delete" data-message-id="${message.id}" title="Delete">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                const deleteBtn = messageCard.querySelector('.delete');
+                deleteBtn.addEventListener('click', () => deleteMessage(message.id));
+                
+                DOM.messagesContainer.appendChild(messageCard);
+            });
+        }
+
+        function renderAdminComments() {
+            DOM.commentsContainer.innerHTML = '';
+            
+            if (AppState.comments.length === 0) {
+                DOM.commentsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comments" style="font-size: 3rem;"></i>
+                        <h3>No Comments Yet</h3>
+                        <p>Comments on research and projects will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Group comments by item
+            const commentsByItem = {};
+            AppState.comments.forEach(comment => {
+                const key = `${comment.itemType}_${comment.itemId}`;
+                if (!commentsByItem[key]) commentsByItem[key] = [];
+                commentsByItem[key].push(comment);
+            });
+            
+            Object.keys(commentsByItem).forEach(key => {
+                const [type, id] = key.split('_');
+                const item = type === 'research' 
+                    ? AppState.research.find(r => r.id === parseInt(id))
+                    : AppState.projects.find(p => p.id === parseInt(id));
+                
+                if (!item) return;
+                
+                const itemComments = commentsByItem[key];
+                
+                const commentSection = document.createElement('div');
+                commentSection.className = 'message-card';
+                commentSection.innerHTML = `
+                    <div class="message-header">
+                        <div>
+                            <div class="message-sender">${item.title}</div>
+                            <div style="font-size: 0.9rem; color: var(--primary-color); margin-top: 0.25rem;">${type === 'research' ? 'Research Paper' : 'Project'}</div>
+                        </div>
+                        <div class="message-date">${itemComments.length} comment${itemComments.length !== 1 ? 's' : ''}</div>
+                    </div>
+                `;
+                
+                DOM.commentsContainer.appendChild(commentSection);
+                
+                itemComments.forEach(comment => {
+                    const commentEl = document.createElement('div');
+                    commentEl.className = 'message-card';
+                    commentEl.style.marginTop = '1rem';
+                    commentEl.style.marginLeft = '1rem';
+                    commentEl.style.borderLeft = '3px solid var(--medium-gray)';
+                    commentEl.innerHTML = `
+                        <div class="message-header">
+                            <div>
+                                <div class="message-sender">${comment.author}</div>
+                                <div class="message-date">${formatDate(comment.date)}</div>
+                            </div>
+                            <div class="table-actions">
+                                <button class="table-action-btn delete" data-comment-id="${comment.id}" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="message-content">${comment.text}</div>
+                    `;
+                    
+                    const deleteBtn = commentEl.querySelector('.delete');
+                    deleteBtn.addEventListener('click', () => deleteComment(comment.id));
+                    
+                    DOM.commentsContainer.appendChild(commentEl);
+                });
+            });
+        }
+
+        // ============================================
+        // EVENT HANDLERS
+        // ============================================
+
+        function handleLike(itemId, type) {
+            const key = `${type}_${itemId}`;
+            const isLiked = AppState.likes[key] || false;
+            
+            AppState.likes[key] = !isLiked;
+            saveData();
+            updateStats();
+            
+            // Update UI
+            const likeBtn = document.querySelector(`.like-btn[data-id="${itemId}"][data-type="${type}"]`);
+            if (likeBtn) {
+                likeBtn.classList.toggle('liked', !isLiked);
+                const likeCountEl = likeBtn.querySelector('.like-count');
+                let currentCount = parseInt(likeCountEl.textContent) || 0;
+                currentCount = isLiked ? currentCount - 1 : currentCount + 1;
+                likeCountEl.textContent = currentCount;
+                
+                // Animation
+                likeBtn.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    likeBtn.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }
+
+        function toggleComments(commentsSection, button) {
+            const isActive = commentsSection.classList.contains('active');
+            
+            // Close all other comment sections
+            document.querySelectorAll('.comments-section.active').forEach(section => {
+                if (section !== commentsSection) {
+                    section.classList.remove('active');
+                    const otherBtn = document.querySelector(`.comment-btn[data-id="${section.id.split('-')[2]}"]`);
+                    if (otherBtn) otherBtn.classList.remove('active');
+                }
+            });
+            
+            // Toggle current section
+            commentsSection.classList.toggle('active');
+            button.classList.toggle('active', !isActive);
+            
+            // Scroll into view if opening
+            if (!isActive) {
+                setTimeout(() => {
+                    commentsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+            }
+        }
+
+        function handleCommentSubmit(e, itemId, type) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const authorInput = form.querySelector('.comment-author-input');
+            const commentInput = form.querySelector('.comment-text-input');
+            
+            const author = authorInput.value.trim();
+            const text = commentInput.value.trim();
+            
+            if (!author || !text) {
+                alert('Please enter both your name and comment.');
+                return;
+            }
+            
+            // Create new comment
+            const newComment = {
+                id: Date.now(),
+                author,
+                text,
+                date: new Date().toISOString().split('T')[0],
+                itemId,
+                itemType: type
+            };
+            
+            // Add to comments data
+            AppState.comments.push(newComment);
+            
+            // Add to item comments
+            let item;
+            if (type === 'research') {
+                item = AppState.research.find(r => r.id === itemId);
+            } else {
+                item = AppState.projects.find(p => p.id === itemId);
+            }
+            
+            if (item) {
+                if (!item.comments) item.comments = [];
+                item.comments.push(newComment);
+                
+                // Save data
+                saveData();
+                updateStats();
+                
+                // Update UI
+                const commentsList = document.getElementById(`comments-list-${type}-${itemId}`);
+                const commentItem = document.createElement('div');
+                commentItem.className = 'comment-item';
+                commentItem.innerHTML = `
+                    <div class="comment-header">
+                        <span class="comment-author">${author}</span>
+                        <span class="comment-date">${formatDate(newComment.date)}</span>
+                    </div>
+                    <p class="comment-text">${text}</p>
+                `;
+                commentsList.appendChild(commentItem);
+                
+                // Update comments count
+                const commentsTitle = document.querySelector(`#comments-${type}-${itemId} .comments-title`);
+                const currentCount = parseInt(commentsTitle.textContent.match(/\((\d+)\)/)[1]) || 0;
+                commentsTitle.textContent = `Comments (${currentCount + 1})`;
+                
+                // Clear form
+                authorInput.value = '';
+                commentInput.value = '';
+                
+                // Show success
+                const successMsg = document.createElement('div');
+                successMsg.className = 'success-message';
+                successMsg.style.marginTop = '1rem';
+                successMsg.style.fontSize = '0.9rem';
+                successMsg.textContent = 'Comment posted successfully!';
+                form.appendChild(successMsg);
+                
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 3000);
+            }
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Basic validation
+            if (!name || !email || !subject || !message) {
+                showMessage(DOM.contactMessage, 'Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage(DOM.contactMessage, 'Please enter a valid email address.', 'error');
+                return;
+            }
+            
+            // Create message
+            const newMessage = {
+                id: Date.now(),
+                name,
+                email,
+                subject,
+                message,
+                date: new Date().toISOString(),
+                read: false
+            };
+            
+            // Add to messages
+            AppState.messages.unshift(newMessage);
+            saveData();
+            updateStats();
+            
+            // Show success
+            showMessage(DOM.contactMessage, 'Message sent successfully! I\'ll get back to you soon.', 'success');
+            
+            // Reset form
+            DOM.contactForm.reset();
+            
+            // Update admin if open
+            if (AppState.isAdmin && AppState.currentAdminTab === 'messages') {
+                renderAdminMessages();
+            }
+        }
+
+        function handleResearchSubmit(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('researchTitle').value.trim();
+            const category = document.getElementById('researchCategory').value;
+            const description = document.getElementById('researchDescription').value.trim();
+            const tags = document.getElementById('researchTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+            const image = document.getElementById('researchImage').value.trim();
+            const link = document.getElementById('researchLink').value.trim();
+            const pdf = document.getElementById('researchPdf').value.trim();
+            const date = document.getElementById('researchDate').value;
+            const researchId = DOM.researchId.value;
+            
+            // Validation
+            if (!title || !category || !description || !date) {
+                showMessage(DOM.researchFormMessage, 'Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            if (AppState.editResearchId) {
+                // Update existing research
+                const index = AppState.research.findIndex(r => r.id === AppState.editResearchId);
+                if (index !== -1) {
+                    AppState.research[index] = {
+                        ...AppState.research[index],
+                        title,
+                        category,
+                        description,
+                        tags: tags.length > 0 ? tags : AppState.research[index].tags,
+                        image: image || AppState.research[index].image,
+                        link: link || AppState.research[index].link,
+                        pdf: pdf || AppState.research[index].pdf,
+                        date
+                    };
+                }
+                AppState.editResearchId = null;
+                DOM.researchId.value = '';
+            } else {
+                // Add new research
+                const newResearch = {
+                    id: AppState.research.length > 0 ? Math.max(...AppState.research.map(r => r.id)) + 1 : 1,
+                    title,
+                    category,
+                    description,
+                    tags: tags.length > 0 ? tags : ['Research', 'Study'],
+                    image: image || 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    link: link || '#',
+                    pdf: pdf || '',
+                    date,
+                    likes: 0,
+                    comments: []
+                };
+                
+                AppState.research.push(newResearch);
+            }
+            
+            // Save and update
+            saveData();
+            updateStats();
+            renderResearch();
+            renderAdminResearchList();
+            
+            // Show success and reset form
+            showMessage(DOM.researchFormMessage, 'Research saved successfully!', 'success');
+            DOM.addResearchForm.reset();
+            
+            // Switch to research tab if not already
+            if (AppState.currentAdminTab !== 'research') {
+                switchAdminTab('research');
+            }
+        }
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('projectTitle').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const tech = document.getElementById('projectTech').value.split(',').map(t => t.trim()).filter(t => t);
+            const image = document.getElementById('projectImage').value.trim();
+            const github = document.getElementById('projectGithub').value.trim();
+            const demo = document.getElementById('projectDemo').value.trim();
+            const date = document.getElementById('projectDate').value;
+            const projectId = DOM.projectId.value;
+            
+            // Validation
+            if (!title || !description || !date) {
+                showMessage(DOM.projectFormMessage, 'Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            if (AppState.editProjectId) {
+                // Update existing project
+                const index = AppState.projects.findIndex(p => p.id === AppState.editProjectId);
+                if (index !== -1) {
+                    AppState.projects[index] = {
+                        ...AppState.projects[index],
+                        title,
+                        description,
+                        tech: tech.length > 0 ? tech : AppState.projects[index].tech,
+                        image: image || AppState.projects[index].image,
+                        github: github || AppState.projects[index].github,
+                        demo: demo || AppState.projects[index].demo,
+                        date
+                    };
+                }
+                AppState.editProjectId = null;
+                DOM.projectId.value = '';
+            } else {
+                // Add new project
+                const newProject = {
+                    id: AppState.projects.length > 0 ? Math.max(...AppState.projects.map(p => p.id)) + 1 : 1,
+                    title,
+                    description,
+                    tech: tech.length > 0 ? tech : ['Web', 'Development'],
+                    image: image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                    github: github || '#',
+                    demo: demo || '',
+                    date,
+                    likes: 0,
+                    comments: []
+                };
+                
+                AppState.projects.push(newProject);
+            }
+            
+            // Save and update
+            saveData();
+            updateStats();
+            renderProjects();
+            renderAdminProjectList();
+            
+            // Show success and reset form
+            showMessage(DOM.projectFormMessage, 'Project saved successfully!', 'success');
+            DOM.addProjectForm.reset();
+            
+            // Switch to projects tab if not already
+            if (AppState.currentAdminTab !== 'projects') {
+                switchAdminTab('projects');
+            }
+        }
+
+        function editResearch(id) {
+            const research = AppState.research.find(r => r.id === id);
+            if (!research) return;
+            
+            AppState.editResearchId = id;
+            DOM.researchId.value = id;
+            
+            // Populate form
+            document.getElementById('researchTitle').value = research.title;
+            document.getElementById('researchCategory').value = research.category;
+            document.getElementById('researchDescription').value = research.description;
+            document.getElementById('researchTags').value = research.tags ? research.tags.join(', ') : '';
+            document.getElementById('researchImage').value = research.image || '';
+            document.getElementById('researchLink').value = research.link || '';
+            document.getElementById('researchPdf').value = research.pdf || '';
+            document.getElementById('researchDate').value = research.date;
+            
+            // Switch to research tab
+            switchAdminTab('research');
+            
+            // Scroll to form
+            document.querySelector('#researchSection .admin-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function editProject(id) {
+            const project = AppState.projects.find(p => p.id === id);
+            if (!project) return;
+            
+            AppState.editProjectId = id;
+            DOM.projectId.value = id;
+            
+            // Populate form
+            document.getElementById('projectTitle').value = project.title;
+            document.getElementById('projectDescription').value = project.description;
+            document.getElementById('projectTech').value = project.tech ? project.tech.join(', ') : '';
+            document.getElementById('projectImage').value = project.image || '';
+            document.getElementById('projectGithub').value = project.github || '';
+            document.getElementById('projectDemo').value = project.demo || '';
+            document.getElementById('projectDate').value = project.date;
+            
+            // Switch to projects tab
+            switchAdminTab('projects');
+            
+            // Scroll to form
+            document.querySelector('#projectsSection .admin-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteResearch(id) {
+            if (!confirm('Are you sure you want to delete this research paper? This action cannot be undone.')) {
+                return;
+            }
+            
+            const index = AppState.research.findIndex(r => r.id === id);
+            if (index !== -1) {
+                AppState.research.splice(index, 1);
+                
+                // Remove related comments
+                AppState.comments = AppState.comments.filter(c => !(c.itemType === 'research' && c.itemId === id));
+                
+                // Remove likes
+                delete AppState.likes[`research_${id}`];
+                
+                // Save and update
+                saveData();
+                updateStats();
+                renderResearch();
+                renderAdminResearchList();
+                renderAdminComments();
+                
+                showMessage(DOM.researchFormMessage, 'Research paper deleted successfully!', 'success');
+            }
+        }
+
+        function deleteProject(id) {
+            if (!confirm('Are you sure you want to delete this project? This action cannot be undone.')) {
+                return;
+            }
+            
+            const index = AppState.projects.findIndex(p => p.id === id);
+            if (index !== -1) {
+                AppState.projects.splice(index, 1);
+                
+                // Remove related comments
+                AppState.comments = AppState.comments.filter(c => !(c.itemType === 'project' && c.itemId === id));
+                
+                // Remove likes
+                delete AppState.likes[`project_${id}`];
+                
+                // Save and update
+                saveData();
+                updateStats();
+                renderProjects();
+                renderAdminProjectList();
+                renderAdminComments();
+                
+                showMessage(DOM.projectFormMessage, 'Project deleted successfully!', 'success');
+            }
+        }
+
+        function deleteMessage(id) {
+            if (!confirm('Are you sure you want to delete this message?')) {
+                return;
+            }
+            
+            const index = AppState.messages.findIndex(m => m.id === id);
+            if (index !== -1) {
+                AppState.messages.splice(index, 1);
+                saveData();
+                updateStats();
+                renderAdminMessages();
+                showMessage(DOM.adminMessage, 'Message deleted successfully!', 'success');
+            }
+        }
+
+        function deleteComment(id) {
+            if (!confirm('Are you sure you want to delete this comment?')) {
+                return;
+            }
+            
+            const index = AppState.comments.findIndex(c => c.id === id);
+            if (index !== -1) {
+                const comment = AppState.comments[index];
+                
+                // Remove from item comments
+                if (comment.itemType === 'research') {
+                    const research = AppState.research.find(r => r.id === comment.itemId);
+                    if (research && research.comments) {
+                        research.comments = research.comments.filter(c => c.id !== id);
+                    }
+                } else {
+                    const project = AppState.projects.find(p => p.id === comment.itemId);
+                    if (project && project.comments) {
+                        project.comments = project.comments.filter(c => c.id !== id);
+                    }
+                }
+                
+                // Remove from comments list
+                AppState.comments.splice(index, 1);
+                
+                // Save and update
+                saveData();
+                updateStats();
+                renderAdminComments();
+                
+                // Update frontend if comment is visible
+                const commentEl = document.querySelector(`[data-comment-id="${id}"]`);
+                if (commentEl) {
+                    commentEl.closest('.comment-item')?.remove();
+                }
+                
+                showMessage(DOM.adminMessage, 'Comment deleted successfully!', 'success');
+            }
+        }
+
+        function switchAdminTab(tabId) {
+            AppState.currentAdminTab = tabId;
+            
+            // Update active tab
+            DOM.adminTabs.forEach(tab => {
+                tab.classList.toggle('active', tab.getAttribute('data-tab') === tabId);
+            });
+            
+            // Show/hide sections
+            DOM.adminSections.forEach(section => {
+                section.classList.toggle('active', section.id === `${tabId}Section`);
+            });
+            
+            // Load data for the tab
+            switch (tabId) {
+                case 'research':
+                    renderAdminResearchList();
+                    break;
+                case 'projects':
+                    renderAdminProjectList();
+                    break;
+                case 'messages':
+                    renderAdminMessages();
+                    break;
+                case 'comments':
+                    renderAdminComments();
+                    break;
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        function initTheme() {
+            AppState.isDarkMode = localStorage.getItem('portfolio-theme') === 'dark';
+            
+            if (AppState.isDarkMode) {
+                document.body.classList.add('dark-mode');
+                DOM.themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.classList.remove('dark-mode');
+                DOM.themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        }
+
+        function setupEventListeners() {
+            // Theme toggle
+            DOM.themeToggle.addEventListener('click', () => {
+                AppState.isDarkMode = !AppState.isDarkMode;
+                localStorage.setItem('portfolio-theme', AppState.isDarkMode ? 'dark' : 'light');
+                initTheme();
+            });
+            
+            // Mobile menu
+            DOM.mobileMenuBtn.addEventListener('click', () => {
+                DOM.mobileMenu.classList.toggle('active');
+            });
+            
+            // Close mobile menu on click outside
+            document.addEventListener('click', (e) => {
+                if (!DOM.mobileMenu.contains(e.target) && !DOM.mobileMenuBtn.contains(e.target) && DOM.mobileMenu.classList.contains('active')) {
+                    DOM.mobileMenu.classList.remove('active');
+                }
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        DOM.mobileMenu.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Admin access - moved to bottom right
+            DOM.adminBtn.addEventListener('click', () => {
+                DOM.passwordOverlay.classList.add('active');
+                DOM.adminPassword.focus();
+            });
+            
+            // Password submit
+            DOM.passwordSubmit.addEventListener('click', () => {
+                const password = DOM.adminPassword.value;
+                if (password === "Dev@repo") {
+                    DOM.passwordOverlay.classList.remove('active');
+                    DOM.adminPassword.value = '';
+                    DOM.passwordError.classList.add('hidden');
+                    
+                    AppState.isAdmin = true;
+                    DOM.adminOverlay.classList.add('active');
+                    updateStats();
+                    switchAdminTab('dashboard');
+                } else {
+                    DOM.passwordError.textContent = 'Incorrect password. Please try again.';
+                    DOM.passwordError.classList.remove('hidden');
+                    DOM.adminPassword.focus();
+                }
+            });
+            
+            // Close admin panel
+            DOM.closeAdmin.addEventListener('click', () => {
+                DOM.adminOverlay.classList.remove('active');
+                AppState.isAdmin = false;
+                AppState.editResearchId = null;
+                AppState.editProjectId = null;
+                DOM.researchId.value = '';
+                DOM.projectId.value = '';
+                DOM.addResearchForm.reset();
+                DOM.addProjectForm.reset();
+            });
+            
+            // Close modals on overlay click
+            DOM.passwordOverlay.addEventListener('click', (e) => {
+                if (e.target === DOM.passwordOverlay) {
+                    DOM.passwordOverlay.classList.remove('active');
+                    DOM.adminPassword.value = '';
+                    DOM.passwordError.classList.add('hidden');
+                }
+            });
+            
+            DOM.adminOverlay.addEventListener('click', (e) => {
+                if (e.target === DOM.adminOverlay) {
+                    DOM.adminOverlay.classList.remove('active');
+                    AppState.isAdmin = false;
+                    AppState.editResearchId = null;
+                    AppState.editProjectId = null;
+                    DOM.researchId.value = '';
+                    DOM.projectId.value = '';
+                    DOM.addResearchForm.reset();
+                    DOM.addProjectForm.reset();
+                }
+            });
+            
+            // Research search and filter
+            DOM.researchSearch.addEventListener('input', (e) => {
+                const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                renderResearch(activeFilter, e.target.value);
+            });
+            
+            DOM.filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    DOM.filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderResearch(btn.getAttribute('data-filter'), DOM.researchSearch.value);
+                });
+            });
+            
+            // Contact form
+            DOM.contactForm.addEventListener('submit', handleContactSubmit);
+            
+            // Admin tabs
+            DOM.adminTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    if (tabId === 'logout') {
+                        switchAdminTab('logout');
+                    } else {
+                        switchAdminTab(tabId);
+                    }
+                });
+            });
+            
+            // Quick actions
+            DOM.addResearchQuick.addEventListener('click', () => {
+                switchAdminTab('research');
+                document.getElementById('researchTitle').focus();
+            });
+            
+            DOM.addProjectQuick.addEventListener('click', () => {
+                switchAdminTab('projects');
+                document.getElementById('projectTitle').focus();
+            });
+            
+            DOM.viewMessagesQuick.addEventListener('click', () => {
+                switchAdminTab('messages');
+            });
+            
+            DOM.refreshData.addEventListener('click', () => {
+                loadData();
+                showMessage(DOM.adminMessage, 'Data refreshed successfully!', 'success');
+            });
+            
+            // Research form
+            DOM.addResearchForm.addEventListener('submit', handleResearchSubmit);
+            DOM.clearResearchForm.addEventListener('click', () => {
+                DOM.addResearchForm.reset();
+                AppState.editResearchId = null;
+                DOM.researchId.value = '';
+                showMessage(DOM.researchFormMessage, 'Form cleared.', 'success');
+            });
+            
+            // Project form
+            DOM.addProjectForm.addEventListener('submit', handleProjectSubmit);
+            DOM.clearProjectForm.addEventListener('click', () => {
+                DOM.addProjectForm.reset();
+                AppState.editProjectId = null;
+                DOM.projectId.value = '';
+                showMessage(DOM.projectFormMessage, 'Form cleared.', 'success');
+            });
+            
+            // Logout
+            DOM.confirmLogout.addEventListener('click', () => {
+                DOM.adminOverlay.classList.remove('active');
+                AppState.isAdmin = false;
+                AppState.editResearchId = null;
+                AppState.editProjectId = null;
+                DOM.researchId.value = '';
+                DOM.projectId.value = '';
+                DOM.addResearchForm.reset();
+                DOM.addProjectForm.reset();
+                showMessage(DOM.adminMessage, 'Logged out successfully.', 'success');
+            });
+            
+            DOM.cancelLogout.addEventListener('click', () => {
+                switchAdminTab('dashboard');
+            });
+            
+            // Enter key for password
+            DOM.adminPassword.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    DOM.passwordSubmit.click();
+                }
+            });
+        }
+
+        function init() {
+            initTheme();
+            createParticles();
+            loadData();
+            setupEventListeners();
+            
+            // Hide loading after everything is ready
+            setTimeout(() => {
+                showLoading(false);
+            }, 1000);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
